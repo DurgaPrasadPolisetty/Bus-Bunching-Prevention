@@ -1,0 +1,8 @@
+pandas
+numpy
+gtfs-kit
+gtfs-realtime-bindings
+requests
+python-dotenv
+matplotlib
+jupyter
