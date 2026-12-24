@@ -54,6 +54,9 @@ def measure(r):
         if len(times) < MIN_CROSS:
             continue
         gaps = np.diff(sorted(times)) / 60
+        gaps = gaps[(gaps >= 10 / 60) & (gaps <= 20)]
+        if len(gaps) < MIN_CROSS - 1:
+            continue
         cvs.append(gaps.std() / gaps.mean())
         bunched.append((gaps < 0.25 * gaps.mean()).mean())
         ngaps += len(gaps)
